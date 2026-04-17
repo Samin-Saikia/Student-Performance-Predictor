@@ -8,14 +8,15 @@ body {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   color: #333;
+  padding: 20px 0;
 }
 
 .container {
   background: #ffffff;
   width: 100%;
-  max-width: 420px;
+  max-width: 600px;
   padding: 30px;
   border-radius: 14px;
   box-shadow: 0 20px 40px rgba(0,0,0,0.2);
@@ -48,10 +49,34 @@ input {
   border-radius: 8px;
   border: 1px solid #ccc;
   outline: none;
+  font-size: 14px;
 }
 
 input:focus {
   border-color: #2a5298;
+  box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+}
+
+.model-select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+  background-color: #fff;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 40px;
+}
+
+.model-select:focus {
+  border-color: #2a5298;
+  box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
 }
 
 button {
@@ -64,22 +89,187 @@ button {
   border-radius: 8px;
   cursor: pointer;
   margin-top: 10px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
 }
 
 button:hover {
   background: #1e3c72;
 }
 
+button:active {
+  transform: translateY(1px);
+}
+
 .result {
   margin-top: 25px;
-  padding: 15px;
-  background: #f4f7ff;
+  padding: 20px;
+  background: linear-gradient(135deg, #f4f7ff, #e8f0ff);
   border-radius: 10px;
   text-align: center;
+  border-left: 4px solid #2a5298;
+}
+
+.result h2 {
+  margin-top: 0;
+  color: #1e3c72;
 }
 
 .score {
-  font-size: 36px;
+  font-size: 42px;
   font-weight: bold;
   color: #2a5298;
+  margin: 15px 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.model-used {
+  font-size: 14px;
+  color: #555;
+  margin: 10px 0;
+  padding: 8px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 6px;
+}
+
+.model-mae {
+  font-size: 13px;
+  color: #666;
+  margin: 5px 0;
+}
+
+.best-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #ffd700, #ffb347);
+  color: #8b4513;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 8px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.model-comparison {
+  margin-top: 30px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-radius: 12px;
+  border: 1px solid #dee2e6;
+}
+
+.model-comparison h2 {
+  text-align: center;
+  color: #1e3c72;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  margin-bottom: 20px;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.metrics-table-container {
+  overflow-x: auto;
+}
+
+.metrics-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.metrics-table thead {
+  background: linear-gradient(135deg, #2a5298, #1e3c72);
+  color: white;
+}
+
+.metrics-table th,
+.metrics-table td {
+  padding: 12px 10px;
+  text-align: center;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.metrics-table th {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metrics-table tbody tr:hover {
+  background-color: #f8f9fa;
+  transition: background-color 0.2s ease;
+}
+
+.metrics-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.best-model-row {
+  background: linear-gradient(135deg, #fff9e6, #fff3cc) !important;
+  font-weight: 500;
+}
+
+.best-model-row td {
+  border-bottom: 2px solid #ffd700;
+}
+
+.best-indicator {
+  margin-left: 5px;
+}
+
+.result p {
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.result strong {
+  color: #1e3c72;
+}
+
+@media (max-width: 480px) {
+  .container {
+    max-width: 100%;
+    margin: 10px;
+    padding: 20px;
+  }
+  
+  .score {
+    font-size: 36px;
+  }
+  
+  .chart-container {
+    height: 250px;
+  }
+  
+  .metrics-table {
+    font-size: 11px;
+  }
+  
+  .metrics-table th,
+  .metrics-table td {
+    padding: 8px 5px;
+  }
 }
